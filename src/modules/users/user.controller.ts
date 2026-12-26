@@ -47,7 +47,7 @@ export const getUserById = async (req: Request, res: Response) => {
 export const updateUser = async (req: Request, res: Response) => {
 	const result = await userService.updateUser(Number(req.params.id), req.body);
 	if (!result.ok) {
-		return res.status(400).json({
+		return res.status(404).json({
 			success: false,
 			message: result.message,
 		});
@@ -64,7 +64,7 @@ export const deleteUser = async (req: Request, res: Response) => {
 	const { id } = req.params;
 	const result = await userService.deleteUser(Number(id));
 	if (!result.ok) {
-		return res.status(400).json({
+		return res.status(404).json({
 			success: false,
 			message: result.message,
 		});

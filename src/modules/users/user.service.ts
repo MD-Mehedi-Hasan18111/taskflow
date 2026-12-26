@@ -23,7 +23,18 @@ export const updateUser = async (id: number, data: Partial<NewUser>) => {
 	if (!existUser) {
 		return { ok: false as const, message: "User not found" };
 	}
+
+	if (data.email !== undefined) {
+		const existingUser = await userRepository.findByEmail(data.email);
+		if (existingUser && existingUser.id !== id) {
+			return { ok: false as const, message: "Email already in use" };
+		}
+	}
+
 	const user = await userRepository.update(id, data);
+	if (!user) {
+		return { ok: false as const, message: "User not found" };
+	}
 	return { ok: true as const, data: user };
 };
 
